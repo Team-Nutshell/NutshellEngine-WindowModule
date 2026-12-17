@@ -142,7 +142,7 @@ void QtWindow::keyPressEvent(QKeyEvent* event) {
 	Qt::Key key = static_cast<Qt::Key>(event->key());
 	if (m_keyStateMap.find(key) != m_keyStateMap.end()) {
 		NtshEngn::InputState currentState = m_keyStateMap[key];
-		if (currentState == NtshEngn::InputState::None || currentState == NtshEngn::InputState::Released) {
+		if ((currentState == NtshEngn::InputState::None) || (currentState == NtshEngn::InputState::Released)) {
 			m_keyStateMap[key] = NtshEngn::InputState::Pressed;
 			m_keyStateMap[Qt::Key_unknown] = NtshEngn::InputState::Pressed; // Any
 		}
@@ -157,7 +157,7 @@ void QtWindow::keyReleaseEvent(QKeyEvent* event) {
 	Qt::Key key = static_cast<Qt::Key>(event->key());
 	if (m_keyStateMap.find(key) != m_keyStateMap.end()) {
 		NtshEngn::InputState currentState = m_keyStateMap[key];
-		if (currentState == NtshEngn::InputState::Pressed || currentState == NtshEngn::InputState::Held) {
+		if ((currentState == NtshEngn::InputState::Pressed) || (currentState == NtshEngn::InputState::Held)) {
 			m_keyStateMap[key] = NtshEngn::InputState::Released;
 			m_keyStateMap[Qt::Key_unknown] = NtshEngn::InputState::Released; // Any
 		}
@@ -168,7 +168,7 @@ void QtWindow::mousePressEvent(QMouseEvent* event) {
 	Qt::MouseButton button = event->button();
 	if (m_mouseButtonStateMap.find(button) != m_mouseButtonStateMap.end()) {
 		NtshEngn::InputState currentState = m_mouseButtonStateMap[button];
-		if (currentState == NtshEngn::InputState::None || currentState == NtshEngn::InputState::Released) {
+		if ((currentState == NtshEngn::InputState::None) || (currentState == NtshEngn::InputState::Released)) {
 			m_mouseButtonStateMap[button] = NtshEngn::InputState::Pressed;
 			m_mouseButtonStateMap[Qt::MouseButtonMask] = NtshEngn::InputState::Pressed; // Any
 		}
@@ -179,7 +179,7 @@ void QtWindow::mouseReleaseEvent(QMouseEvent* event) {
 	Qt::MouseButton button = event->button();
 	if (m_mouseButtonStateMap.find(button) != m_mouseButtonStateMap.end()) {
 		NtshEngn::InputState currentState = m_mouseButtonStateMap[button];
-		if (currentState == NtshEngn::InputState::Pressed || currentState == NtshEngn::InputState::Held) {
+		if ((currentState == NtshEngn::InputState::Pressed) || (currentState == NtshEngn::InputState::Held)) {
 			m_mouseButtonStateMap[button] = NtshEngn::InputState::Released;
 			m_mouseButtonStateMap[Qt::MouseButtonMask] = NtshEngn::InputState::Released; // Any
 		}
