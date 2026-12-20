@@ -225,7 +225,8 @@ void NtshEngn::WindowModule::setClipboardString(const std::string& string) {
 }
 
 std::string NtshEngn::WindowModule::getClipboardString() {
-	return std::string(glfwGetClipboardString(NULL));
+	const char* clipboardString = glfwGetClipboardString(NULL);
+	return clipboardString ? std::string(clipboardString) : "";
 }
 
 NtshEngn::InputState NtshEngn::WindowModule::getKeyState(WindowID windowID, InputKeyboardKey key) {
