@@ -9,6 +9,7 @@
 #include "../Common/utils/ntshengn_defines.h"
 #include <QScreen>
 #include <QIcon>
+#include <QClipboard>
 #include <limits>
 
 void NtshEngn::WindowModule::init() {
@@ -210,6 +211,14 @@ void NtshEngn::WindowModule::setWindowIcon(WindowID windowID, const Image& image
 	QPixmap pixmap = QPixmap::fromImage(im);
 	QIcon icon(pixmap);
 	m_windows[windowID]->setWindowIcon(icon);
+}
+
+void NtshEngn::WindowModule::setClipboardString(const std::string& string) {
+	QGuiApplication::clipboard()->setText(QString::fromStdString(string));
+}
+
+std::string NtshEngn::WindowModule::getClipboardString() {
+	return QGuiApplication::clipboard()->text().toStdString();
 }
 
 NtshEngn::InputState NtshEngn::WindowModule::getKeyState(WindowID windowID, InputKeyboardKey key) {
