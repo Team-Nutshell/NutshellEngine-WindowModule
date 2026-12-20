@@ -220,6 +220,14 @@ void NtshEngn::WindowModule::setWindowIcon(WindowID windowID, const Image& image
 	m_windows[windowID]->setIcon(image);
 }
 
+void NtshEngn::WindowModule::setClipboardString(const std::string& string) {
+	glfwSetClipboardString(NULL, string.c_str());
+}
+
+std::string NtshEngn::WindowModule::getClipboardString() {
+	return std::string(glfwGetClipboardString(NULL));
+}
+
 NtshEngn::InputState NtshEngn::WindowModule::getKeyState(WindowID windowID, InputKeyboardKey key) {
 	NTSHENGN_ASSERT(m_windows.find(windowID) != m_windows.end(), "WindowID " + std::to_string(windowID) + " does not exist.");
 
