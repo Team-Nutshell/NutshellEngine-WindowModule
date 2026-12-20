@@ -187,6 +187,14 @@ void NtshEngn::WindowModule::setWindowIcon(WindowID windowID, const Image& image
 	NTSHENGN_MODULE_FUNCTION_NOT_IMPLEMENTED();
 }
 
+void NtshEngn::WindowModule::setClipboardString(const std::string& string) {
+	NTSHENGN_UNUSED(string);
+}
+
+std::string NtshEngn::WindowModule::getClipboardString() {
+	return std::string();
+}
+
 NtshEngn::InputState NtshEngn::WindowModule::getKeyState(WindowID windowID, InputKeyboardKey key) {
 	NTSHENGN_UNUSED(windowID);
 	NTSHENGN_UNUSED(key);
